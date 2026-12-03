@@ -9,7 +9,7 @@
 
     <dl class="row">
         <dt class="col-sm-3">Auteur</dt>
-        <dd class="col-sm-9">{{ $livre->auteur?->nom_complet ?? 'Auteur inconnu' }}</dd>
+        <dd class="col-sm-9">{{ is_string($livre->auteur) ? $livre->auteur : ($livre->auteur?->nom_complet ?? 'Auteur inconnu') }}</dd>
 
         <dt class="col-sm-3">Catégorie</dt>
         <dd class="col-sm-9">{{ $livre->categorie?->nom ?? 'Non classé' }}</dd>

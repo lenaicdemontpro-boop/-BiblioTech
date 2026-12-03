@@ -44,7 +44,7 @@
                 @forelse ($livres as $livre)
                     <tr>
                         <td><a href="{{ route('gestion.livres.show', $livre) }}">{{ $livre->titre }}</a></td>
-                        <td>{{ $livre->auteur?->nom_complet ?? 'Auteur inconnu' }}</td>
+                        <td>{{ is_string($livre->auteur) ? $livre->auteur : ($livre->auteur?->nom_complet ?? 'Auteur inconnu') }}</td>
                         <td>{{ $livre->categorie?->nom ?? 'Non classé' }}</td>
                         <td>{{ $livre->disponible ? 'Disponible' : 'Emprunté' }}</td>
                         <td class="text-end">

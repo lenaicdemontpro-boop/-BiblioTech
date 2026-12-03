@@ -7,6 +7,7 @@
 ])
 
 @section('content')
+@php($auteur = $livre->auteur)
 <div class="container">
     <div class="row">
         <div class="col-md-4 mb-4">
@@ -32,8 +33,10 @@
                     <dl class="row">
                         <dt class="col-sm-3"><i class="fas fa-user"></i> Auteur</dt>
                         <dd class="col-sm-9">
-                            @if ($livre->auteur)
-                                <a href="{{ route('auteurs.show', $livre->auteur) }}">{{ $livre->auteur->nom_complet }}</a>
+                            @if ($auteur instanceof \App\Models\Auteur)
+                                <a href="{{ route('auteurs.show', $auteur) }}">{{ $auteur->nom_complet }}</a>
+                            @elseif (is_string($auteur))
+                                {{ $auteur }}
                             @else
                                 Auteur inconnu
                             @endif

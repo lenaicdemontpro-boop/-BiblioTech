@@ -1,5 +1,6 @@
 {{-- Composant « carte livre » : <x-livre-card :livre="$livre" /> --}}
 @props(['livre'])
+@php($auteur = $livre->auteur)
 
 <div class="card h-100 shadow-sm">
     <div class="book-cover" style="--couleur: {{ $livre->categorie->couleur ?? '#6c757d' }}">
@@ -8,7 +9,7 @@
 
     <div class="card-body d-flex flex-column">
         <h5 class="card-title">{{ $livre->titre }}</h5>
-        <p class="card-text text-muted">{{ $livre->auteur?->nom_complet }}</p>
+        <p class="card-text text-muted">{{ is_string($auteur) ? $auteur : $auteur?->nom_complet }}</p>
 
         @if ($livre->categorie)
             <span class="badge mb-2" style="background-color: {{ $livre->categorie->couleur }}; width: fit-content;">

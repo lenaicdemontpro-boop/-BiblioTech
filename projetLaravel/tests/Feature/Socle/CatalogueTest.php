@@ -5,6 +5,9 @@ namespace Tests\Feature\Socle;
 use App\Models\Categorie;
 use App\Models\Livre;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\TestCase;
 
@@ -34,6 +37,20 @@ class CatalogueTest extends TestCase
         $this->get(route('livres.index'))
             ->assertOk()
             ->assertSee('Germinal');
+    }
+
+    public function test_l_accueil_affiche_aussi_un_auteur_stocke_en_texte_legacy(): void
+    {
+        Schema::table('livres', function (Blueprint $table) {
+            $table->string('auteur')->nullable();
+        });
+
+        $livre = Livre::factory()->create(['titre' => 'Germinal']);
+        DB::table('livres')->where('id', $livre->id)->update(['auteur' => 'Émile Zola']);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Émile Zola');
     }
 
     public function test_la_fiche_d_un_livre_s_affiche(): void
