@@ -2,11 +2,30 @@
 
 use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\AuteurController;
+use App\Http\Controllers\Auth\ConnexionController;
+use App\Http\Controllers\Auth\InscriptionController;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\Gestion\CategorieController as GestionCategorieController;
 use App\Http\Controllers\Gestion\LivreController as GestionLivreController;
 use App\Http\Controllers\LivreController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/connexion', [ConnexionController::class, 'create'])
+    ->middleware('guest')
+    ->name('login');
+Route::post('/connexion', [ConnexionController::class, 'store'])
+    ->middleware(['guest', 'throttle:5,1'])
+    ->name('login.store');
+Route::post('/deconnexion', [ConnexionController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
+
+Route::get('/inscription', [InscriptionController::class, 'create'])
+    ->middleware('guest')
+    ->name('register');
+Route::post('/inscription', [InscriptionController::class, 'store'])
+    ->middleware(['guest', 'throttle:5,1'])
+    ->name('register.store');
 
 // Accueil
 Route::get('/', [AccueilController::class, 'index'])->name('home');
@@ -38,12 +57,14 @@ Route::get('/recherche', [LivreController::class, 'search'])
     ->name('livres.search');
 
 // Gestion des livres
-Route::prefix('gestion')->name('gestion.')->group(function () {
+Route::prefix('gestion')->name('gestion.')
+    ->middleware(['auth', 'role:bibliothecaire,admin'])
+    ->group(function () {
     Route::resource('livres', GestionLivreController::class);
     Route::resource('categories', GestionCategorieController::class)
         ->except(['show'])
         ->parameters(['categories' => 'categorie']);
-});
+    });
 
 // Démonstration
 Route::get('/demo/hello/{nom?}', function (string $nom = 'Étudiant') {
