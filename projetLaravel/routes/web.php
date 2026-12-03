@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\AuteurController;
 use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\Gestion\CategorieController as GestionCategorieController;
 use App\Http\Controllers\Gestion\LivreController as GestionLivreController;
 use App\Http\Controllers\LivreController;
 use Illuminate\Support\Facades\Route;
@@ -39,6 +40,9 @@ Route::get('/recherche', [LivreController::class, 'search'])
 // Gestion des livres
 Route::prefix('gestion')->name('gestion.')->group(function () {
     Route::resource('livres', GestionLivreController::class);
+    Route::resource('categories', GestionCategorieController::class)
+        ->except(['show'])
+        ->parameters(['categories' => 'categorie']);
 });
 
 // Démonstration

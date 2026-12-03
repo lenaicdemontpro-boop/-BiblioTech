@@ -7,23 +7,43 @@ use App\Http\Requests\LivreRequest;
 use App\Models\Auteur;
 use App\Models\Categorie;
 use App\Models\Livre;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class LivreController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $livres = Livre::with(['auteur', 'categorie'])
-            ->orderBy('titre')
-            ->paginate(15);
+        $terme = trim((string) $request->query('q', ''));
+        $categorieId = $request->query('categorie');
 
-        return view('gestion.livres.index', ['livres' => $livres]);
+        $livres = Livre::with(['auteur', 'categorie'])
+            ->when($terme !== '', function (Builder $query) use ($terme): void {
+                $query->where(function (Builder $query) use ($terme): void {
+                    $query->where('titre', 'like', '%'.$terme.'%')
+                        ->orWhereHas('auteur', function (Builder $auteurQuery) use ($terme): void {
+                            $auteurQuery->where('nom', 'like', '%'.$terme.'%')
+                                ->orWhere('prenom', 'like', '%'.$terme.'%');
+                        });
+                });
+            })
+            ->when($categorieId !== null && $categorieId !== '', fn (Builder $query) => $query->where('categorie_id', $categorieId))
+            ->orderBy('titre')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('gestion.livres.index', [
+            'livres' => $livres,
+            'categories' => Categorie::orderBy('nom')->get(),
+        ]);
     }
 
     public function create(): View
     {
-        return view('gestion.livres.form', [
+        return view('gestion.livres.create', [
+            'livre' => new Livre(),
             'auteurs' => Auteur::orderBy('nom')->get(),
             'categories' => Categorie::orderBy('nom')->get(),
         ]);
@@ -48,7 +68,7 @@ class LivreController extends Controller
 
     public function edit(Livre $livre): View
     {
-        return view('gestion.livres.form', [
+        return view('gestion.livres.edit', [
             'livre' => $livre,
             'auteurs' => Auteur::orderBy('nom')->get(),
             'categories' => Categorie::orderBy('nom')->get(),

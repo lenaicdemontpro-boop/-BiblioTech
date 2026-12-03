@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Bonus;
 
+use App\Models\Auteur;
 use App\Models\Categorie;
 use App\Models\Livre;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -24,5 +25,24 @@ class Seance04BonusTest extends TestCase
             ->assertOk()
             ->assertDontSee('Hors filtre')
             ->assertSee('categorie='.$sf->id.'&amp;page=2', false);
+    }
+
+    public function test_s4_m4_la_liste_de_gestion_recherche_par_titre_ou_auteur(): void
+    {
+        $zola = Auteur::factory()->create(['nom' => 'Zola', 'prenom' => 'Émile']);
+        Livre::factory()->create(['titre' => 'Germinal', 'auteur_id' => $zola->id]);
+        Livre::factory()->create(['titre' => 'Dune']);
+
+        $this->actingAs($this->bibliothecaire())
+            ->get(route('gestion.livres.index', ['q' => 'Germinal']))
+            ->assertOk()
+            ->assertSee('Germinal')
+            ->assertDontSee('Dune');
+
+        $this->actingAs($this->bibliothecaire())
+            ->get(route('gestion.livres.index', ['q' => 'Zola']))
+            ->assertOk()
+            ->assertSee('Germinal')
+            ->assertDontSee('Dune');
     }
 }
