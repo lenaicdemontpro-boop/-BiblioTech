@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TableauDeBordController;
 use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\AuteurController;
 use App\Http\Controllers\Auth\ConnexionController;
@@ -70,3 +71,14 @@ Route::prefix('gestion')->name('gestion.')
 Route::get('/demo/hello/{nom?}', function (string $nom = 'Étudiant') {
     return view('demo.hello', ['nom' => $nom]);
 })->name('demo.hello');
+
+Route::get('/nouveautes', [LivreController::class, 'nouveautes'])
+    ->name('nouveautes');
+
+Route::get('/tableau-de-bord', [TableauDeBordController::class, 'index'])
+    ->name('tableau-de-bord');
+
+Route::view('/about', 'about')->name('about');
+
+Route::get('/tableau-de-bord', [TableauDeBordController::class, 'index'])
+    ->name('tableau-de-bord');

@@ -1,33 +1,134 @@
-@extends('layouts.app', [
-    'title' => 'À propos',
-    'breadcrumbs' => [['label' => 'À propos', 'url' => null]],
-])
+@extends('layouts.app')
 
 @section('content')
+
 <div class="container">
-    <div class="col-lg-8 mx-auto">
-        <div class="card">
-            <div class="card-header bg-primary text-white">
-                <h1 class="h3 mb-0"><i class="fas fa-info-circle"></i> À propos de BiblioTech</h1>
-            </div>
-            <div class="card-body">
-                <p>
-                    BiblioTech est l'application de la médiathèque : catalogue public, gestion des collections
-                    par les bibliothécaires, emprunts des adhérents.
-                </p>
-                <p>
-                    Elle sert de <strong>situation professionnelle</strong> aux étudiants de BTS SIO option SLAM :
-                    chacun la fait évoluer séance après séance, comme on reprend le code d'une application en service.
-                </p>
-                <h2 class="h5">Sous le capot</h2>
-                <ul>
-                    <li>Architecture MVC avec Laravel {{ app()->version() }}</li>
-                    <li>Base de données MySQL, gérée par migrations</li>
-                    <li>Vues Blade et Bootstrap 5</li>
-                    <li>Environnement GitHub Codespaces identique pour tous</li>
-                </ul>
-            </div>
+
+    {{-- Présentation --}}
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">
+            <i class="fas fa-book-open text-primary"></i>
+            Bienvenue à BiblioTech
+        </h1>
+
+        <p class="lead text-muted">
+            Votre médiathèque, un espace de lecture, de découverte et de partage.
+        </p>
+    </div>
+
+    {{-- Présentation de la médiathèque --}}
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+
+            <h2 class="h4 mb-3">
+                <i class="fas fa-landmark text-primary"></i>
+                Qui sommes-nous ?
+            </h2>
+
+            <p>
+                BiblioTech est une médiathèque ouverte à tous.
+                Nous proposons un large choix de livres pour tous les âges
+                et tous les goûts.
+            </p>
+
+            <p>
+                Notre objectif est de favoriser la lecture,
+                la culture et l'accès à l'information.
+            </p>
+
         </div>
     </div>
+
+    <div class="row">
+
+        {{-- Adresse --}}
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+
+                    <h2 class="h4 mb-3">
+                        <i class="fas fa-map-marker-alt text-danger"></i>
+                        Notre adresse
+                    </h2>
+
+                    <p class="mb-1">
+                        BiblioTech
+                    </p>
+
+                    <p class="mb-1">
+                        À compléter : numéro et nom de rue
+                    </p>
+
+                    <p>
+                        À compléter : code postal et ville
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+        {{-- Horaires --}}
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+
+                    <h2 class="h4 mb-3">
+                        <i class="fas fa-clock text-primary"></i>
+                        Nos horaires d'ouverture
+                    </h2>
+
+                    <table class="table table-striped">
+
+                        <tbody>
+                            <tr>
+                                <td>Lundi</td>
+                                <td>Fermé</td>
+                            </tr>
+
+                            <tr>
+                                <td>Mardi</td>
+                                <td>9h00 - 18h00</td>
+                            </tr>
+
+                            <tr>
+                                <td>Mercredi</td>
+                                <td>9h00 - 18h00</td>
+                            </tr>
+
+                            <tr>
+                                <td>Jeudi</td>
+                                <td>9h00 - 18h00</td>
+                            </tr>
+
+                            <tr>
+                                <td>Vendredi</td>
+                                <td>9h00 - 18h00</td>
+                            </tr>
+
+                            <tr>
+                                <td>Samedi</td>
+                                <td>9h00 - 17h00</td>
+                            </tr>
+
+                            <tr>
+                                <td>Dimanche</td>
+                                <td>Fermé</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
+
 @endsection
+

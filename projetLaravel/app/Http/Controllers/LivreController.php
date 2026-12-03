@@ -45,6 +45,16 @@ class LivreController extends Controller
             'livresAssocies' => $livresAssocies,
         ]);
     }
+    public function nouveautes()
+    {
+        $livres = Livre::with(['auteur', 'categorie'])
+            ->where('disponible', true)
+            ->latest()
+            ->take(6)
+            ->get();
+
+        return view('livres.nouveautes', compact('livres'));
+    }
 
     /**
      * Recherche par titre ou auteur.
