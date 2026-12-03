@@ -23,4 +23,15 @@ class Seance02BonusTest extends TestCase
             ->assertSee('Isaac Asimov')
             ->assertSee('Fondation');
     }
+
+    public function test_s2_m4_la_fiche_d_un_livre_lie_a_la_page_de_son_auteur(): void
+    {
+        $asimov = Auteur::factory()->create(['prenom' => 'Isaac', 'nom' => 'Asimov']);
+        $livre = Livre::factory()->create(['auteur_id' => $asimov->id]);
+
+        $this->get(route('livres.show', $livre))
+            ->assertOk()
+            ->assertSee('href="'.route('auteurs.show', $asimov).'"', false)
+            ->assertSee('Isaac Asimov');
+    }
 }

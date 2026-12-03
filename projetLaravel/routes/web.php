@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccueilController;
+use App\Http\Controllers\AuteurController;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\LivreController;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,10 @@ Route::get('/categories', [CategorieController::class, 'index'])
 
 Route::get('/categories/{slug}', [CategorieController::class, 'show'])
     ->name('categories.show');
+
+Route::get('/auteurs/{auteur}', [AuteurController::class, 'show'])
+    ->whereNumber('auteur')
+    ->name('auteurs.show');
 
 Route::get('/livre/{livre}', [LivreController::class, 'show'])
     ->whereNumber('livre')

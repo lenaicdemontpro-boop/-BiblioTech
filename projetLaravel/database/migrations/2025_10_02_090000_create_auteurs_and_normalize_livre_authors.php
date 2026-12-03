@@ -12,8 +12,8 @@ return new class extends Migration
         Schema::create('auteurs', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
-            $table->string('prenom');
-            $table->string('nationalite')->nullable();
+            $table->string('prenom')->nullable();
+            $table->string('nationalite', 100)->nullable();
             $table->date('date_naissance')->nullable();
             $table->text('biographie')->nullable();
             $table->timestamps();
@@ -28,7 +28,7 @@ return new class extends Migration
         foreach (DB::table('livres')->select('id', 'auteur')->get() as $livre) {
             $noms = preg_split('/\s+/', trim((string) $livre->auteur), -1, PREG_SPLIT_NO_EMPTY) ?: [];
             $nom = array_pop($noms) ?: 'Inconnu';
-            $prenom = implode(' ', $noms);
+            $prenom = implode(' ', $noms) ?: null;
             $now = now();
 
             DB::table('auteurs')->insertOrIgnore([
