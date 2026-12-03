@@ -1,30 +1,40 @@
 <?php
 
 use App\Http\Controllers\AccueilController;
+use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\LivreController;
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Routes web de BiblioTech
-|--------------------------------------------------------------------------
-| Chaque ligne associe une URL (et un verbe HTTP) à une action.
-| ->name('…') donne un nom à la route : dans les vues on écrit
-| route('livres.index') plutôt que '/livres' — si l'URL change, rien ne casse.
-*/
 
 // Accueil
 Route::get('/', [AccueilController::class, 'index'])->name('home');
 
-// Page statique : pas besoin de contrôleur
+// Page statique
 Route::view('/about', 'about')->name('about');
+Route::view('/contact', 'contact')->name('contact');
 
 // Catalogue public
-Route::get('/livres', [LivreController::class, 'index'])->name('livres.index');
-Route::get('/livre/{id}', [LivreController::class, 'show'])->whereNumber('id')->name('livres.show');
-Route::get('/recherche', [LivreController::class, 'search'])->name('livres.search');
+Route::get('/livres', [LivreController::class, 'index'])
+    ->name('livres.index');
 
-// Démonstration : paramètre optionnel dans l'URL (séance 1)
+Route::get('/categories', [CategorieController::class, 'index'])
+    ->name('categories.index');
+
+Route::get('/categories/{slug}', [CategorieController::class, 'show'])
+    ->name('categories.show');
+
+Route::get('/livre/{livre}', [LivreController::class, 'show'])
+    ->whereNumber('livre')
+    ->name('livres.show');
+
+// Recherche
+Route::get('/recherche', [LivreController::class, 'search'])
+    ->name('livres.search');
+
+// Gestion des livres
+Route::get('/gestion/livres/{livre}', [LivreController::class, 'show'])
+    ->name('gestion.livres.show');
+
+// Démonstration
 Route::get('/demo/hello/{nom?}', function (string $nom = 'Étudiant') {
     return view('demo.hello', ['nom' => $nom]);
 })->name('demo.hello');

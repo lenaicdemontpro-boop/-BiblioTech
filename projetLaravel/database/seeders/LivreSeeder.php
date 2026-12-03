@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Auteur;
 use App\Models\Categorie;
 use App\Models\Livre;
 use Illuminate\Database\Seeder;
@@ -40,11 +41,19 @@ class LivreSeeder extends Seeder
         ];
 
         foreach ($livres as $i => [$titre, $auteur, $annee, $pages, $slug, $disponible, $resume]) {
+            $noms = preg_split('/\s+/', trim($auteur), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+            $nom = array_pop($noms) ?: 'Inconnu';
+            $prenom = implode(' ', $noms);
+            $auteurModel = Auteur::firstOrCreate([
+                'prenom' => $prenom,
+                'nom' => $nom,
+            ]);
+
             Livre::updateOrCreate(
                 ['isbn' => sprintf('978-2-1234-%04d-%d', 5678 + $i, $i % 10)],
                 [
                     'titre' => $titre,
-                    'auteur' => $auteur,
+                    'auteur_id' => $auteurModel->id,
                     'annee' => $annee,
                     'nb_pages' => $pages,
                     'resume' => $resume,

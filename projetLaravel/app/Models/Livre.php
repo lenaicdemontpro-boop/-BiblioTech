@@ -15,7 +15,7 @@ class Livre extends Model
 
     protected $fillable = [
         'titre',
-        'auteur',
+        'auteur_id',
         'annee',
         'nb_pages',
         'isbn',
@@ -35,7 +35,7 @@ class Livre extends Model
     }
 
     /**
-     * Un livre appartient à une catégorie (N → 1).
+     * Un livre appartient à une catégorie.
      */
     public function categorie(): BelongsTo
     {
@@ -43,7 +43,15 @@ class Livre extends Model
     }
 
     /**
-     * Livres que l'on peut emprunter.
+     * Un livre appartient à un auteur.
+     */
+    public function auteur(): BelongsTo
+    {
+        return $this->belongsTo(Auteur::class, 'auteur_id');
+    }
+
+    /**
+     * Livres disponibles.
      */
     public function scopeDisponible(Builder $query): Builder
     {
@@ -52,19 +60,20 @@ class Livre extends Model
 
     /**
      * Recherche par titre ou auteur.
-     * Le where(function…) produit : WHERE (titre LIKE ? OR auteur LIKE ?)
-     * Les parenthèses empêchent le OR d'« avaler » les autres conditions (disponible = 1…).
      */
     public function scopeRecherche(Builder $query, string $terme): Builder
     {
         return $query->where(function (Builder $q) use ($terme) {
-            $q->where('titre', 'like', '%'.$terme.'%')
-                ->orWhere('auteur', 'like', '%'.$terme.'%');
+            $q->where('titre', 'like', '%' . $terme . '%')
+                ->orWhereHas('auteur', function (Builder $a) use ($terme) {
+                    $a->where('nom', 'like', '%' . $terme . '%')
+                        ->orWhere('prenom', 'like', '%' . $terme . '%');
+                });
         });
     }
 
     /**
-     * Livres d'une catégorie, désignée par son slug.
+     * Livres d'une catégorie désignée par son slug.
      */
     public function scopeParCategorieSlug(Builder $query, string $slug): Builder
     {
