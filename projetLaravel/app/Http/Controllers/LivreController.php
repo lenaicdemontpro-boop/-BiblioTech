@@ -6,7 +6,6 @@ use App\Models\Categorie;
 use App\Models\Livre;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use App\Http\Requests\LivreRequest;
 
 class LivreController extends Controller
 {
@@ -64,15 +63,5 @@ class LivreController extends Controller
             'query' => $query,
             'total' => $livres->count(),
         ]);
-    }
-
-    /**
-     * Création d'un livre.
-     */
-    public function store(LivreRequest $request)
-    {
-        Livre::create($request->validated());
-
-        return redirect()->route('livres.index');
     }
 }
